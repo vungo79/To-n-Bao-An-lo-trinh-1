@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Lộ trình học toán Ngô Bảo An 2020 — Giai đoạn 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic & foundation tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --error-container: #fee2e2;
+      --sky-container: #e0f4fc;
+      --grape-container: #efe7f8;
+      --gold-fill: #facc15;
+      --gold-ink: #854d0e;
+      --focus: var(--primary);
+
+      /* Tool type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2, .headline {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h3, .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .muted-copy {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    /* Sticker Cards & Surfaces */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* Pills & Badges */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      min-height: 36px;
+    }
+    .stat-pill.pink {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .stat-pill.grape {
+      background: var(--grape-container);
+      color: var(--secondary);
+    }
+    .stat-pill.sky {
+      background: var(--sky-container);
+      color: var(--on-surface);
+    }
+    .stat-pill.gold {
+      background: var(--warning-container);
+      color: var(--gold-ink);
+    }
+    .stat-pill.good {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .tag-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.75rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.7rem 1.35rem;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-sky {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-sky:hover:not(:disabled) { box-shadow: var(--shadow-sky-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--primary);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: 0.5rem 0.9rem;
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* 3D Stage Card */
+    .stage-3d-shell {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stage-3d-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      height: 300px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-low);
+      cursor: grab;
+    }
+    .stage-3d-canvas-wrap:active { cursor: grabbing; }
+    .stage-3d-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .stage-3d-overlay {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .shape-info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Left Column: Level List + Badges + Lollipop Mastery Chart */
+    .roadmap-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .level-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .level-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      border: 3px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .level-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .level-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .level-card:hover { transform: var(--lift); }
+    .level-card.is-active {
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink-deep);
+      outline: 3px solid var(--primary);
+      outline-offset: 0;
+    }
+
+    .mascot-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .level-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .level-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .level-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .level-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+    .level-status-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    /* Badge Shelf & Lollipop Chart */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+    }
+    .badge-slot {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      opacity: 0.65;
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short);
+    }
+    .badge-slot.unlocked {
+      opacity: 1;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+    .badge-slot.unlocked:hover { transform: var(--pop-scale); }
+    .badge-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    /* Lollipop Progress Chart */
+    .lollipop-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lollipop-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 46px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .lollipop-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .lollipop-track {
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      position: relative;
+      overflow: hidden;
+    }
+    .lollipop-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .lollipop-fill.pink { background: var(--data-1); }
+    .lollipop-fill.grape { background: var(--data-2); }
+    .lollipop-fill.sky { background: var(--data-3); }
+    .lollipop-fill.tangerine { background: var(--data-4); }
+
+    /* Right Column: Quiz / Results Arena */
+    .arena-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .arena-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-pill-track {
+      width: 100%;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      padding: 3px;
+    }
+    .progress-pill-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .question-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .mascot-coach-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .question-text {
+      font-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.5;
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .visual-aid-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 58px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:active:not(:disabled) { transform: scale(0.98); }
+    .option-btn:disabled { cursor: default; }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+      outline: 3px solid var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      outline: 3px solid var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback & Bản chất Box */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .feedback-panel.is-correct {
+      background: var(--positive-container);
+      box-shadow: var(--shadow-positive);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--warning-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .feedback-title {
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: 0;
+    }
+    .feedback-panel.is-correct .feedback-title { color: var(--positive); }
+    .feedback-panel.is-wrong .feedback-title { color: var(--warning); }
+
+    .explanation-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    /* Results & Email Report */
+    .results-hero {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .badge-award-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .email-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-pink);
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .pill-input:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .report-textarea {
+      width: 100%;
+      min-height: 165px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .review-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .sent-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sent-log-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .inline-status {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--positive);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .source-footer {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Container & Mobile Responsiveness */
+    @media (max-width: 980px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel, .arena-card {
+        padding: var(--space-md);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-3d-canvas-wrap {
+        min-height: 250px;
+        height: 250px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header & Interactive 3D Mascot/Block Stage -->
+    <section class="hero-panel" aria-label="Giới thiệu lộ trình và sân khấu 3D">
+      <div class="hero-text-col">
+        <p class="kicker">Giai đoạn 1 • Củng cố nền tảng &amp; Mở rộng thực tế (Toán lớp 1 – 2)</p>
+        <h1 class="display">Lộ trình học toán Ngô Bảo An <em>2020</em></h1>
+        <p class="hero-lede">
+          Cùng các bạn thú đáng yêu chinh phục 5 cấp độ từ dễ đến nâng cao dựa trên SGK Toán 1–2 Kết nối tri thức, Đề thi học kỳ 1 và Đấu trường Toán Quốc tế Kangaroo (IKMC).
+        </p>
+
+        <div class="pill-row" id="summary-pills">
+          <span class="stat-pill pink" id="pill-stars">
+            <i data-lucide="star" width="16" height="16"></i>
+            <span class="tabular-num" id="total-stars-val">0 / 15</span> sao
+          </span>
+          <span class="stat-pill grape" id="pill-badges">
+            <i data-lucide="award" width="16" height="16"></i>
+            <span class="tabular-num" id="total-badges-val">0 / 5</span> huy hiệu
+          </span>
+          <span class="stat-pill sky" id="pill-levels">
+            <i data-lucide="check-circle-2" width="16" height="16"></i>
+            <span class="tabular-num" id="total-levels-val">0 / 5</span> cấp độ
+          </span>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="btn btn-primary" onclick="startRecommendedLevel()">
+            <i data-lucide="play" width="18" height="18"></i>
+            <span id="btn-hero-start-text">Bắt đầu Cấp độ 1</span>
+          </button>
+          <button type="button" class="btn btn-soft" id="btn-sound-toggle" onclick="toggleSound()">
+            <i data-lucide="volume-2" width="18" height="18"></i>
+            <span id="sound-label">Âm thanh: Bật</span>
+          </button>
+          <button type="button" class="btn btn-quiet" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16"></i>
+            <span>Xóa tiến độ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Stage -->
+      <div class="stage-3d-shell">
+        <div class="stage-3d-canvas-wrap" id="three-stage-wrap" role="region" aria-label="Sân khấu khối hình 3D và linh vật Kangaroo tương tác">
+          <div id="three-fallback" class="hidden" style="padding: 1.5rem; text-align: center;">
+            <p class="subhead">Sân khấu 3D Bảo An</p>
+            <p class="muted-copy">Các khối hình màu sắc đang sẵn sàng đồng hành cùng bé!</p>
+          </div>
+        </div>
+        <div class="stage-3d-overlay">
+          <span class="shape-info-pill" id="shape-3d-readout">
+            <i data-lucide="box" width="16" height="16"></i>
+            <span>Chạm vào khối 3D hoặc kéo để xoay nhé!</span>
+          </span>
+          <button type="button" class="btn btn-soft" style="min-height: 36px; padding: 0.35rem 0.9rem; font-size: 0.82rem;" onclick="celebrateMascot3D()">
+            <i data-lucide="sparkles" width="15" height="15"></i>
+            Cổ vũ Bé!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Interactive Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: 5-Level Roadmap, Badges, Mastery Chart -->
+      <aside class="roadmap-col" aria-label="Danh sách cấp độ và thành tích">
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <p class="kicker">Tăng dần cấp độ</p>
+              <h2>5 Cấp độ Luyện tập</h2>
+            </div>
+            <span class="tag-outline">Lớp 1–2</span>
+          </div>
+          <div class="level-list" id="level-list-container"></div>
+        </section>
+
+        <section class="card card-grape">
+          <p class="kicker">Phần thưởng của Bảo An</p>
+          <h2 style="margin-bottom: var(--space-md);">Bộ sưu tập Huy hiệu</h2>
+          <div class="badge-grid" id="badge-shelf-container"></div>
+        </section>
+
+        <section class="card card-sky">
+          <p class="kicker">Theo dõi tiến bộ</p>
+          <h2 style="margin-bottom: var(--space-md);">Điểm cao nhất mỗi cấp</h2>
+          <div class="lollipop-list" id="mastery-chart-container"></div>
+        </section>
+      </aside>
+
+      <!-- Right Column: Active Quiz / Results / Parent Email Report -->
+      <section class="arena-card" id="arena-container" aria-live="polite">
+        <!-- Populated dynamically by JS -->
+      </section>
+    </main>
+
+    <!-- Source Attribution Footer -->
+    <footer class="source-footer">
+      <span><strong>Nguồn học liệu:</strong> SGK Toán 1 &amp; Toán 2 (Kết nối tri thức), Bộ 20 Đề kiểm tra Học kỳ 1 Toán 2, và Tuyển tập 17 Chủ đề Đề thi Toán Quốc tế Kangaroo (IKMC Lớp 1–2).</span>
+      <span>Ứng dụng tương tác dành riêng cho bé <strong>Ngô Bảo An (2020)</strong> • Email phụ huynh: <strong>vungơ9@gmail.com</strong></span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DATA: 5 PROGRESSIVE LEVELS (30 SOURCE-GROUNDED QUESTIONS)
+    // =========================================================================
+    const PARENT_EMAIL = `vungơ9@gmail.com`;
+
+    const LEVELS = [
+      {
+        id: 1,
+        name: `Vườn Hạt Dẻ Số Học`,
+        difficulty: `Cấp độ 1 • Dễ`,
+        sourceTag: `SGK Toán 1–2 & Đề HK1`,
+        animalId: `squirrel`,
+        animalName: `Bé Sóc Nâu`,
+        badgeName: `Hạt Dẻ Vàng`,
+        badgeColor: `pink`,
+        description: `Nhận biết chục và đơn vị, đọc số, tìm số liền trước – liền sau và quy luật đếm cách đều.`,
+        questions: [
+          {
+            id: `L1Q1`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Số gồm <strong>8 chục và 6 đơn vị</strong> là số nào?`,
+            hint: `8 chục nghĩa là 80, thêm 6 đơn vị nữa nhé Bảo An!`,
+            visualType: `tens_units`,
+            visualData: { tens: 8, units: 6 },
+            options: [`68`, `88`, `86`, `62`],
+            correctIndex: 2,
+            explanation: `8 chục bằng 80 và 6 đơn vị bằng 6. Khi ghép hàng chục (8) đứng trước hàng đơn vị (6), ta được số 80 + 6 = 86.`
+          },
+          {
+            id: `L1Q2`,
+            source: `Đề ôn tập HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Số <strong>85</strong> được đọc như thế nào cho đúng?`,
+            hint: `Chữ số 5 đứng sau chữ "mươi" thì đọc là "lăm" hay "năm" nhỉ?`,
+            visualType: `none`,
+            options: [`Tám lăm`, `Tám mươi năm`, `Năm mươi tám`, `Tám mươi lăm`],
+            correctIndex: 3,
+            explanation: `Chữ số 8 ở hàng chục đọc là "tám mươi". Chữ số 5 ở hàng đơn vị đứng sau chữ "mươi" được đọc là "lăm". Vậy 85 đọc là "Tám mươi lăm".`
+          },
+          {
+            id: `L1Q3`,
+            source: `Đề ôn tập HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Số <strong>liền sau</strong> của số <strong>69</strong> là số nào?`,
+            hint: `Số liền sau luôn lớn hơn số đã cho đúng 1 đơn vị!`,
+            visualType: `number_line`,
+            visualData: { start: 67, highlight: 69, target: `?` },
+            options: [`60`, `68`, `80`, `70`],
+            correctIndex: 3,
+            explanation: `Muốn tìm số liền sau của một số, ta lấy số đó cộng thêm 1. Ta có: 69 + 1 = 70.`
+          },
+          {
+            id: `L1Q4`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Số lớn nhất trong dãy số <strong>46, 75, 52, 68</strong> là số nào?`,
+            hint: `Mình so sánh chữ số hàng chục trước: 4, 7, 5, 6 — số nào lớn nhất?`,
+            visualType: `none`,
+            options: [`46`, `75`, `52`, `68`],
+            correctIndex: 1,
+            explanation: `Các số đều có hai chữ số nên ta so sánh hàng chục trước: 7 chục > 6 chục > 5 chục > 4 chục. Vậy 75 là số lớn nhất.`
+          },
+          {
+            id: `L1Q5`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Số <strong>liền trước</strong> của <strong>số tròn chục lớn nhất có hai chữ số</strong> là số nào?`,
+            hint: `Số tròn chục lớn nhất có hai chữ số là 90. Vậy đứng ngay trước 90 là số nào?`,
+            visualType: `none`,
+            options: [`90`, `89`, `91`, `99`],
+            correctIndex: 1,
+            explanation: `Bước 1: Số tròn chục lớn nhất có hai chữ số là 90. Bước 2: Số liền trước của 90 là 90 - 1 = 89.`
+          },
+          {
+            id: `L1Q6`,
+            source: `Bộ đề Ôn Toán HK1 Lớp 2`,
+            prompt: `Tìm số thích hợp điền vào chỗ chấm trong dãy số: <strong>5; 10; 15; 20; ……; 30</strong>`,
+            hint: `Mỗi bước nhảy tăng thêm 5 hạt dẻ đấy Bảo An!`,
+            visualType: `none`,
+            options: [`21`, `24`, `25`, `28`],
+            correctIndex: 2,
+            explanation: `Đây là dãy số đếm thêm 5: 5 + 5 = 10; 10 + 5 = 15; 15 + 5 = 20; 20 + 5 = 25; 25 + 5 = 30. Số cần điền là 25.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: `Đường Đua Phép Tính`,
+        difficulty: `Cấp độ 2 • Cơ bản`,
+        sourceTag: `Toán lớp 2 Kết nối tri thức`,
+        animalId: `zebra`,
+        animalName: `Ngựa Vằn Bin`,
+        badgeName: `Vương Miện Ngựa Vằn`,
+        badgeColor: `sky`,
+        description: `Cộng trừ có nhớ trong phạm vi 100, tìm x chưa biết, so sánh biểu thức và đơn vị dm, kg.`,
+        questions: [
+          {
+            id: `L2Q1`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Tính <strong>tổng</strong>, biết các số hạng là <strong>48</strong> và <strong>17</strong>:`,
+            hint: `Tổng là kết quả của phép cộng. Đừng quên nhớ 1 sang hàng chục nhé!`,
+            visualType: `none`,
+            options: [`31`, `65`, `41`, `55`],
+            correctIndex: 1,
+            explanation: `Ta đặt tính cộng 48 + 17: Hàng đơn vị 8 + 7 = 15, viết 5 nhớ 1. Hàng chục 4 + 1 + 1 = 6. Vậy tổng bằng 65.`
+          },
+          {
+            id: `L2Q2`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Số thích hợp điền vào chỗ chấm: <strong>33 dm + 57 dm = …… dm</strong> là:`,
+            hint: `Cộng phần số 33 + 57 trước, đơn vị vẫn là đề-xi-mét (dm)!`,
+            visualType: `none`,
+            options: [`90`, `80`, `91`, `89`],
+            correctIndex: 0,
+            explanation: `33 + 57: hàng đơn vị 3 + 7 = 10 viết 0 nhớ 1; hàng chục 3 + 5 + 1 = 9. Vậy 33 dm + 57 dm = 90 dm.`
+          },
+          {
+            id: `L2Q3`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Số thích hợp điền vào chỗ chấm: <strong>24 kg + 5 kg + 26 kg = ……</strong>`,
+            hint: `Mẹo hay: Bảo An hãy ghép 24 kg với 26 kg trước để được số tròn chục!`,
+            visualType: `none`,
+            options: [`50 kg`, `45 kg`, `55 kg`, `60 kg`],
+            correctIndex: 2,
+            explanation: `Ta nhóm (24 kg + 26 kg) + 5 kg = 50 kg + 5 kg = 55 kg.`
+          },
+          {
+            id: `L2Q4`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Tìm <em>x</em>, biết: <strong>x – 33 = 38</strong>. Giá trị của <em>x</em> là:`,
+            hint: `Số nào trừ đi 33 thì còn lại 38? Ta làm phép tính ngược lại là cộng!`,
+            visualType: `none`,
+            options: [`5`, `61`, `71`, `72`],
+            correctIndex: 2,
+            explanation: `Muốn tìm số bị trừ x, ta lấy hiệu cộng với số trừ: x = 38 + 33 = 71. Kiểm tra lại: 71 - 33 = 38 (đúng!).`
+          },
+          {
+            id: `L2Q5`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Dấu thích hợp điền vào chỗ chấm <strong>23 + 48 …… 90 – 32</strong> là:`,
+            hint: `Tính kết quả từng bên trước rồi mới so sánh hai số nhé!`,
+            visualType: `none`,
+            options: [`<`, `>`, `=`, `Không xác định`],
+            correctIndex: 1,
+            explanation: `Bên trái: 23 + 48 = 71. Bên phải: 90 - 32 = 58. Vì 71 > 58 nên dấu cần điền là >.`
+          },
+          {
+            id: `L2Q6`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Dấu thích hợp điền vào chỗ chấm <strong>35 + 17 …… 80 – 12 – 15</strong> là:`,
+            hint: `Tính từ trái sang phải cho vế phải: lấy 80 - 12 trước, rồi trừ tiếp 15!`,
+            visualType: `none`,
+            options: [`>`, `<`, `=`, `Không xác định được`],
+            correctIndex: 1,
+            explanation: `Bên trái: 35 + 17 = 52. Bên phải: 80 - 12 = 68, rồi 68 - 15 = 53. Vì 52 < 53 nên ta điền dấu <.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: `Khám Phá Thực Tế`,
+        difficulty: `Cấp độ 3 • Trung bình`,
+        sourceTag: `Đề HK1 Toán 2 Thực tế`,
+        animalId: `koala`,
+        animalName: `Gấu Koala`,
+        badgeName: `Ngôi Sao Koala`,
+        badgeColor: `grape`,
+        description: `Xem giờ 24h, tính ngày trên lịch, giải toán có lời văn nhiều/ít hơn và tính độ dài đường gấp khúc.`,
+        questions: [
+          {
+            id: `L3Q1`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `<strong>4 giờ chiều</strong> hay còn gọi là mấy giờ?`,
+            hint: `Sau 12 giờ trưa, ta cộng thêm 4 giờ nữa nhé!`,
+            visualType: `clock`,
+            visualData: { hour: 4, minute: 0, label: `4 giờ chiều` },
+            options: [`18 giờ`, `15 giờ`, `16 giờ`, `17 giờ`],
+            correctIndex: 2,
+            explanation: `Buổi chiều bắt đầu tính tiếp từ 12 giờ trưa: 12 + 4 = 16 giờ. Vậy 4 giờ chiều còn gọi là 16 giờ.`
+          },
+          {
+            id: `L3Q2`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Thứ Tư tuần này là <strong>ngày 13 tháng 12</strong> thì thứ Tư tuần sau là ngày bao nhiêu tháng 12?`,
+            hint: `Từ thứ Tư tuần này đến thứ Tư tuần sau là đúng 1 tuần = 7 ngày!`,
+            visualType: `none`,
+            options: [`Ngày 20`, `Ngày 21`, `Ngày 22`, `Ngày 23`],
+            correctIndex: 0,
+            explanation: `Một tuần lễ có 7 ngày, nên cùng ngày thứ Tư của tuần sau sẽ là: 13 + 7 = 20 (ngày 20 tháng 12).`
+          },
+          {
+            id: `L3Q3`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Một cửa hàng bán bánh mở cửa từ <strong>8 giờ sáng đến 9 giờ tối</strong>. Hỏi cửa hàng mở cửa bao nhiêu giờ mỗi ngày?`,
+            hint: `Đổi 9 giờ tối thành 21 giờ rồi làm phép trừ nhé Bảo An!`,
+            visualType: `none`,
+            options: [`8 giờ`, `9 giờ`, `12 giờ`, `13 giờ`],
+            correctIndex: 3,
+            explanation: `Đổi 9 giờ tối = 12 + 9 = 21 giờ. Số giờ cửa hàng mở cửa mỗi ngày là: 21 - 8 = 13 giờ.`
+          },
+          {
+            id: `L3Q4`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Bác Hà mang <strong>75 quả trứng</strong> ra chợ bán, trong đó có <strong>18 quả trứng vịt</strong>, còn lại là trứng gà. Hỏi bác Hà mang ra chợ bao nhiêu quả trứng gà?`,
+            hint: `Lấy tổng số trứng trừ đi số trứng vịt sẽ ra số trứng gà!`,
+            visualType: `none`,
+            options: [`93 quả`, `57 quả`, `67 quả`, `66 quả`],
+            correctIndex: 1,
+            explanation: `Số quả trứng gà bác Hà mang ra chợ là: 75 - 18 = 57 quả.`
+          },
+          {
+            id: `L3Q5`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Bao gạo cân nặng <strong>45 kg</strong>, bao gạo <strong>nhẹ hơn</strong> bao ngô <strong>8 kg</strong>. Vậy bao ngô cân nặng bao nhiêu ki-lô-gam?`,
+            hint: `Bao gạo nhẹ hơn bao ngô tức là bao ngô nặng hơn bao gạo 8 kg đấy!`,
+            visualType: `none`,
+            options: [`37 kg`, `53 kg`, `43 kg`, `55 kg`],
+            correctIndex: 1,
+            explanation: `Vì bao gạo nhẹ hơn bao ngô 8 kg nên bao ngô nặng hơn bao gạo 8 kg. Cân nặng của bao ngô là: 45 + 8 = 53 kg.`
+          },
+          {
+            id: `L3Q6`,
+            source: `Đề kiểm tra HK1 Toán 2 (Kết nối tri thức)`,
+            prompt: `Cho đường gấp khúc <strong>ABCDE</strong> dài <strong>95 cm</strong>. Biết <strong>AB = BC = DE</strong> và <strong>AB = 2 dm</strong>. Hỏi đoạn thẳng <strong>CD</strong> dài bao nhiêu xăng-ti-mét?`,
+            hint: `Nhớ đổi 2 dm = 20 cm trước khi tính tổng 3 đoạn AB, BC, DE nhé!`,
+            visualType: `zigzag`,
+            visualData: {},
+            options: [`89 cm`, `35 cm`, `55 cm`, `75 cm`],
+            correctIndex: 1,
+            explanation: `Bước 1: Đổi 2 dm = 20 cm. Bước 2: Vì AB = BC = DE nên mỗi đoạn dài 20 cm, tổng 3 đoạn đó là 20 + 20 + 20 = 60 cm. Bước 3: Đoạn CD dài là 95 - 60 = 35 cm.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: `Thử Thách Tư Duy IKMC`,
+        difficulty: `Cấp độ 4 • Khá`,
+        sourceTag: `Tuyển tập IKMC Lớp 1–2`,
+        animalId: `penguin`,
+        animalName: `Chim Cánh Cụt`,
+        badgeName: `Cúp Băng Đăng`,
+        badgeColor: `pink`,
+        description: `Làm quen tư duy toán quốc tế Kangaroo: đổi chữ số, xếp hàng vị trí, sơ đồ lớp học và so sánh.`,
+        questions: [
+          {
+            id: `L4Q1`,
+            source: `IKMC 2016 — Chủ đề Tính toán & Tìm số`,
+            prompt: `Hoài An viết bảy số, trong đó có số <strong>201</strong>. Tổng của bảy số là <strong>2016</strong>. Hoài An thay số <strong>201</strong> bằng số <strong>102</strong> (các số khác giữ nguyên) rồi cộng lại. Tổng mới bằng bao nhiêu?`,
+            hint: `Xem số 201 đã giảm đi bao nhiêu khi đổi thành 102, thì tổng mới cũng giảm đi bấy nhiêu!`,
+            visualType: `none`,
+            options: [`1815`, `1914`, `1917`, `2115`],
+            correctIndex: 2,
+            explanation: `Số thay đổi giảm đi: 201 - 102 = 99. Vì sáu số còn lại giữ nguyên nên tổng mới giảm đi 99: 2016 - 99 = 1917.`
+          },
+          {
+            id: `L4Q2`,
+            source: `IKMC 2009 — Chủ đề Tính toán & Tìm số`,
+            prompt: `Xuân Minh phải tính tổng <strong>65 + 47</strong>, nhưng bạn ấy lại lấy <strong>65 trừ đi 47</strong>. Kết quả Xuân Minh tìm được kém kết quả đúng bao nhiêu?`,
+            hint: `Tính cả hai kết quả rồi lấy kết quả đúng trừ đi kết quả làm nhầm nhé!`,
+            visualType: `none`,
+            options: [`18`, `44`, `94`, `112`],
+            correctIndex: 2,
+            explanation: `Kết quả đúng là 65 + 47 = 112. Kết quả làm nhầm là 65 - 47 = 18. Kết quả nhầm kém kết quả đúng là: 112 - 18 = 94.`
+          },
+          {
+            id: `L4Q3`,
+            source: `IKMC 2015 — Chủ đề Chữ số`,
+            prompt: `Hai bạn cùng viết số <strong>512</strong>. Thục Anh đổi chỗ hai chữ số để được số <em>nhỏ nhất</em> có thể. Nguyên Khang đổi chỗ hai chữ số để được số <em>lớn nhất</em> có thể. Hiệu hai số đó là bao nhiêu?`,
+            hint: `Từ 512, chỉ được đổi chỗ đúng HAI chữ số một lần: thử đổi 5 với 1, và đổi 1 với 2 xem sao!`,
+            visualType: `none`,
+            options: [`369`, `387`, `360`, `306`],
+            correctIndex: 0,
+            explanation: `Từ số 512, các cách đổi chỗ đúng hai chữ số là 152 (đổi 5 và 1), 215 (đổi 5 và 2), 521 (đổi 1 và 2). Số nhỏ nhất là 152, số lớn nhất là 521. Hiệu là: 521 - 152 = 369.`
+          },
+          {
+            id: `L4Q4`,
+            source: `IKMC 2017 — Chủ đề Xếp hàng & Vị trí`,
+            prompt: `Xuân Minh và Nguyên Khang đứng trong một hàng gồm <strong>11 người</strong>. Có <strong>7 người đứng trước</strong> Xuân Minh. Nguyên Khang đứng <strong>ngay sau</strong> Xuân Minh. Có bao nhiêu người đứng sau Nguyên Khang?`,
+            hint: `Đếm thử vị trí từ đầu hàng: 7 người đứng trước -> Xuân Minh đứng thứ 8 -> Nguyên Khang đứng thứ mấy?`,
+            visualType: `queue`,
+            visualData: {},
+            options: [`1 người`, `2 người`, `3 người`, `4 người`],
+            correctIndex: 1,
+            explanation: `Có 7 người đứng trước Xuân Minh nên Xuân Minh ở vị trí thứ 8. Nguyên Khang đứng ngay sau nên ở vị trí thứ 9. Trong hàng 11 người, phía sau Nguyên Khang còn: 11 - 9 = 2 người.`
+          },
+          {
+            id: `L4Q5`,
+            source: `IKMC 2022 — Chủ đề Xếp hàng & Vị trí`,
+            prompt: `Trong lớp học, các bạn ngồi thành các hàng đều nhau. Trong hàng của Hà An, bên trái có <strong>2 bạn</strong>, bên phải có <strong>3 bạn</strong>. Phía trước hàng của Hà An có <strong>2 hàng</strong>, phía sau có <strong>1 hàng</strong>. Lớp có bao nhiêu bạn?`,
+            hint: `Đừng quên tính cả chính bạn Hà An và cả hàng của Hà An nữa nhé!`,
+            visualType: `none`,
+            options: [`15 bạn`, `18 bạn`, `20 bạn`, `24 bạn`],
+            correctIndex: 3,
+            explanation: `Mỗi hàng có: 2 + 1 (Hà An) + 3 = 6 bạn. Số hàng trong lớp là: 2 + 1 (hàng Hà An) + 1 = 4 hàng. Tổng số bạn là: 6 × 4 = 24 bạn (6 + 6 + 6 + 6 = 24).`
+          },
+          {
+            id: `L4Q6`,
+            source: `IKMC 2022 — Chủ đề So sánh`,
+            prompt: `Ba chú ngựa vằn Bin, Bon và Bông thi xem ai nhiều sọc vằn nhất. Bin có <strong>15 sọc</strong>. Bon có nhiều hơn Bin <strong>3 sọc</strong>. Bin có ít hơn Bông <strong>5 sọc</strong>. Chú ngựa vằn thắng cuộc có bao nhiêu sọc?`,
+            hint: `Bin ít hơn Bông 5 sọc, vậy Bông có nhiều hơn Bin 5 sọc đấy!`,
+            visualType: `none`,
+            options: [`18 sọc`, `20 sọc`, `21 sọc`, `22 sọc`],
+            correctIndex: 1,
+            explanation: `Bin có 15 sọc. Bon có 15 + 3 = 18 sọc. Bông có 15 + 5 = 20 sọc. Vậy chú ngựa vằn thắng cuộc là Bông với 20 sọc.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        name: `Đấu Trường Kangaroo Siêu Đẳng`,
+        difficulty: `Cấp độ 5 • Nâng cao`,
+        sourceTag: `IKMC Chuyên sâu Lớp 1–2`,
+        animalId: `kangaroo`,
+        animalName: `Kangaroo Vàng`,
+        badgeName: `Huy Chương Kangaroo Vàng`,
+        badgeColor: `grape`,
+        description: `Thử thách đỉnh cao: chia hết, đếm chữ số trang sách, tổ hợp bóng bay, cực trị hạt dẻ và bài toán rồng.`,
+        questions: [
+          {
+            id: `L5Q1`,
+            source: `IKMC 2013 — Chủ đề Tính chất số`,
+            prompt: `Trong các số <strong>22, 23, 24, 25, 26, 27, 28, 29</strong>, có bao nhiêu số chia hết cho chữ số hàng đơn vị của chính nó?`,
+            hint: `Ví dụ: 22 có hàng đơn vị là 2, 22 chia hết cho 2! Thử tương tự với 23, 24, 25… nhé.`,
+            visualType: `none`,
+            options: [`2 số`, `3 số`, `4 số`, `5 số`],
+            correctIndex: 1,
+            explanation: `Ta kiểm tra từng số: 22 chia hết cho 2 (= 11); 24 chia hết cho 4 (= 6); 25 chia hết cho 5 (= 5). Các số còn lại (23, 26, 27, 28, 29) đều không chia hết cho chữ số hàng đơn vị của nó. Vậy có 3 số.`
+          },
+          {
+            id: `L5Q2`,
+            source: `IKMC 2019 — Chủ đề Đếm chữ số`,
+            prompt: `Các trang của một quyển sách được đánh số <strong>1, 2, 3, …</strong> Chữ số <strong>5</strong> xuất hiện đúng <strong>16 lần</strong> trong các số trang. Quyển sách có <em>nhiều nhất</em> bao nhiêu trang?`,
+            hint: `Đếm kỹ từ 50 đến 59, nhớ rằng trang 55 có tới HAI chữ số 5, và có thể thêm các trang 60, 61… không chứa số 5!`,
+            visualType: `none`,
+            options: [`56 trang`, `64 trang`, `72 trang`, `80 trang`],
+            correctIndex: 1,
+            explanation: `Từ 1–49 có 5 chữ số 5 (5, 15, 25, 35, 45). Từ 50–59 có 11 chữ số 5 (vì 55 có 2 chữ số 5). Đến trang 59 đã đủ 16 chữ số 5. Ta có thể thêm các trang 60, 61, 62, 63, 64 (chưa chạm tới trang 65). Vậy nhiều nhất là 64 trang.`
+          },
+          {
+            id: `L5Q3`,
+            source: `IKMC 2021 — Chủ đề Tổ hợp điểm`,
+            prompt: `Minh Ngọc ném phi tiêu vào năm quả bóng ghi <strong>3, 9, 13, 14 và 18</strong> điểm (mỗi quả chỉ trúng một lần). Bạn ấy được tất cả <strong>30 điểm</strong>. Chắc chắn bạn ấy đã ném trúng quả bóng nào?`,
+            hint: `Tìm xem có những cách cộng nào ra đúng 30 từ năm số trên nhé!`,
+            visualType: `none`,
+            options: [`Quả 3 điểm`, `Quả 9 điểm`, `Quả 13 điểm`, `Quả 18 điểm`],
+            correctIndex: 0,
+            explanation: `Các cách chọn số để có tổng 30 là: 3 + 9 + 18 = 30 và 3 + 13 + 14 = 30. Không có cách nào khác mà không dùng số 3. Vì vậy chắc chắn Minh Ngọc đã ném trúng quả 3 điểm.`
+          },
+          {
+            id: `L5Q4`,
+            source: `IKMC 2017 — Chủ đề Cực trị`,
+            prompt: `Bóng bay được bán theo túi <strong>5 quả, 10 quả và 25 quả</strong>. Nguyên Khang muốn mua đúng <strong>70 quả</strong> bóng bay. Bạn cần mua <em>ít nhất</em> bao nhiêu túi?`,
+            hint: `Để số túi ít nhất, hãy ưu tiên chọn những túi đựng nhiều bóng nhất (25 quả)!`,
+            visualType: `none`,
+            options: [`3 túi`, `4 túi`, `5 túi`, `6 túi`],
+            correctIndex: 1,
+            explanation: `Chọn nhiều nhất túi 25 quả: 2 túi 25 quả = 50 quả. Còn thiếu 70 - 50 = 20 quả, chọn thêm 2 túi 10 quả. Tổng cộng ít nhất là 4 túi (3 túi thì tối đa 25 + 25 + 10 = 60 hoặc 75, không được đúng 70).`
+          },
+          {
+            id: `L5Q5`,
+            source: `IKMC 2021 — Chủ đề Tư duy bù trừ`,
+            prompt: `Chú gấu koala có <strong>3 cành cây</strong>, mỗi cành có <strong>20 chiếc lá</strong>. Chú ăn một số lá ở cành 1. Ở cành 2, chú ăn số lá đúng bằng số lá <em>còn lại</em> trên cành 1. Cuối cùng chú ăn <strong>2 lá</strong> ở cành 3. Trên ba cành còn lại tất cả bao nhiêu lá?`,
+            hint: `Gộp số lá ăn ở cành 1 và cành 2 lại: tổng số lá đã ăn ở hai cành đó bằng đúng 1 cành (20 lá)!`,
+            visualType: `none`,
+            options: [`22 lá`, `28 lá`, `32 lá`, `38 lá`],
+            correctIndex: 3,
+            explanation: `Số lá ăn ở cành 2 bằng số lá còn lại ở cành 1, nên tổng số lá còn lại trên hai cành đầu luôn bằng 20 lá! Cành thứ ba còn 20 - 2 = 18 lá. Vậy cả ba cành còn lại 20 + 18 = 38 chiếc lá.`
+          },
+          {
+            id: `L5Q6`,
+            source: `IKMC 2018 — Chủ đề Quy luật`,
+            prompt: `Một hiệp sĩ đấu với con rồng nhiều đầu. Cứ chặt xong <strong>3 đầu</strong> thì rồng lại <strong>mọc thêm 1 đầu mới</strong>. Con rồng thua khi hiệp sĩ chặt đến <strong>đầu thứ 13</strong> và không còn đầu nào. Lúc đầu rồng có bao nhiêu đầu?`,
+            hint: `Trong 13 nhát chặt, rồng đã kịp mọc thêm đầu mới sau các nhát thứ 3, 6, 9 và 12!`,
+            visualType: `none`,
+            options: [`8 đầu`, `9 đầu`, `10 đầu`, `11 đầu`],
+            correctIndex: 1,
+            explanation: `Sau nhát thứ 3, 6, 9, 12 thì rồng mọc thêm mỗi lần 1 đầu, tức là mọc thêm tổng cộng 4 đầu mới. Chặt tất cả 13 đầu thì hết sạch, nên số đầu ban đầu là: 13 - 4 = 9 đầu.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (PERSISTED VIA notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeLevelId: 1,
+      bestScores: {},       // { "1": 6, "2": 4, ... }
+      earnedBadges: [],     // [1, 2, ...]
+      attemptsCount: {},    // { "1": 2, ... }
+      sentReports: [],      // [{ id, levelName, score, total, badge, email, timestamp }]
+      soundEnabled: true
+    };
+
+    // Active quiz session state (in-memory during current attempt)
+    let session = {
+      levelId: 1,
+      qIndex: 0,
+      answers: [],          // array of { selectedIndex, isCorrect }
+      showHint: false,
+      viewMode: `quiz`,     // 'quiz' | 'results'
+      startTime: Date.now(),
+      elapsedSec: 0,
+      emailPanelOpen: false,
+      emailSentThisRun: false
+    };
+
+    // =========================================================================
+    // 3. CUTE SVG ANIMAL MASCOTS & VISUAL MATH DIAGRAMS
+    // =========================================================================
+    function getAnimalSvg(animalId, size) {
+      const s = size || 48;
+      if (animalId === `squirrel`) {
+        return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="48" cy="34" r="13" fill="var(--data-4)"/>
+          <circle cx="49" cy="24" r="9" fill="var(--data-4)"/>
+          <ellipse cx="28" cy="40" rx="14" ry="15" fill="var(--primary)"/>
+          <circle cx="28" cy="24" r="13" fill="var(--data-4)"/>
+          <ellipse cx="20" cy="12" rx="4" ry="7" fill="var(--data-4)"/>
+          <ellipse cx="36" cy="12" rx="4" ry="7" fill="var(--data-4)"/>
+          <ellipse cx="28" cy="28" rx="9" ry="7" fill="var(--background)"/>
+          <circle cx="23" cy="22" r="2.3" fill="var(--on-surface)"/>
+          <circle cx="33" cy="22" r="2.3" fill="var(--on-surface)"/>
+          <circle cx="28" cy="26" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="19" cy="26" r="2.6" fill="var(--primary-container)"/>
+          <circle cx="37" cy="26" r="2.6" fill="var(--primary-container)"/>
+        </svg>`;
+      }
+      if (animalId === `zebra`) {
+        return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="20" cy="13" rx="4" ry="8" fill="var(--secondary)"/>
+          <ellipse cx="44" cy="13" rx="4" ry="8" fill="var(--secondary)"/>
+          <rect x="16" y="16" width="32" height="34" rx="16" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"/>
+          <path d="M18 24 L27 27 M46 24 L37 27 M17 31 L25 33 M47 31 L39 33" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="32" cy="40" rx="11" ry="8" fill="var(--primary-container)"/>
+          <circle cx="25" cy="28" r="2.5" fill="var(--on-surface)"/>
+          <circle cx="39" cy="28" r="2.5" fill="var(--on-surface)"/>
+          <circle cx="28" cy="39" r="1.8" fill="var(--on-surface)"/>
+          <circle cx="36" cy="39" r="1.8" fill="var(--on-surface)"/>
+        </svg>`;
+      }
+      if (animalId === `koala`) {
+        return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="15" cy="24" r="10" fill="var(--tertiary)"/>
+          <circle cx="49" cy="24" r="10" fill="var(--tertiary)"/>
+          <circle cx="15" cy="24" r="5" fill="var(--surface-container)"/>
+          <circle cx="49" cy="24" r="5" fill="var(--surface-container)"/>
+          <circle cx="32" cy="33" r="18" fill="var(--tertiary)"/>
+          <ellipse cx="32" cy="36" rx="5" ry="7.5" fill="var(--on-surface)"/>
+          <circle cx="23" cy="30" r="2.4" fill="var(--on-surface)"/>
+          <circle cx="41" cy="30" r="2.4" fill="var(--on-surface)"/>
+          <circle cx="21" cy="36" r="3" fill="var(--primary-container)"/>
+          <circle cx="43" cy="36" r="3" fill="var(--primary-container)"/>
+        </svg>`;
+      }
+      if (animalId === `penguin`) {
+        return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="32" cy="34" rx="18" ry="20" fill="var(--secondary)"/>
+          <ellipse cx="32" cy="38" rx="13" ry="14" fill="var(--surface-container-low)"/>
+          <circle cx="25" cy="26" r="2.5" fill="var(--on-surface)"/>
+          <circle cx="39" cy="26" r="2.5" fill="var(--on-surface)"/>
+          <polygon points="28,31 36,31 32,37" fill="var(--data-4)"/>
+          <circle cx="21" cy="31" r="2.8" fill="var(--primary-container)"/>
+          <circle cx="43" cy="31" r="2.8" fill="var(--primary-container)"/>
+        </svg>`;
+      }
+      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="22" cy="13" rx="4.5" ry="10" fill="var(--primary)"/>
+        <ellipse cx="42" cy="13" rx="4.5" ry="10" fill="var(--primary)"/>
+        <circle cx="32" cy="33" r="17" fill="var(--primary)"/>
+        <ellipse cx="32" cy="38" rx="10" ry="8" fill="var(--background)"/>
+        <circle cx="25" cy="28" r="2.5" fill="var(--on-surface)"/>
+        <circle cx="39" cy="28" r="2.5" fill="var(--on-surface)"/>
+        <circle cx="32" cy="35" r="2.5" fill="var(--secondary)"/>
+        <polygon points="32,4 35,11 42,11 36,15 38,22 32,18 26,22 28,15 22,11 29,11" fill="var(--gold-fill)"/>
+      </svg>`;
+    }
+
+    function getVisualAidHtml(q) {
+      if (!q || !q.visualType || q.visualType === `none`) return ``;
+      if (q.visualType === `tens_units`) {
+        const tens = q.visualData.tens;
+        const units = q.visualData.units;
+        let tensHtml = ``;
+        for (let i = 0; i < tens; i++) {
+          tensHtml += `<rect x="${12 + i * 22}" y="12" width="14" height="64" rx="5" fill="var(--primary)"/>`;
+        }
+        let unitsHtml = ``;
+        for (let j = 0; j < units; j++) {
+          const col = j % 3;
+          const row = Math.floor(j / 3);
+          unitsHtml += `<rect x="${208 + col * 22}" y="${22 + row * 24}" width="16" height="16" rx="4" fill="var(--tertiary)"/>`;
+        }
+        return `<div class="visual-aid-wrap">
+          <svg width="300" height="92" viewBox="0 0 300 92" aria-label="Minh họa thanh chục và khối đơn vị">
+            ${tensHtml}
+            ${unitsHtml}
+            <text x="95" y="88" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">8 thanh chục</text>
+            <text x="242" y="88" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">6 khối đơn vị</text>
+          </svg>
+        </div>`;
+      }
+      if (q.visualType === `number_line`) {
+        return `<div class="visual-aid-wrap">
+          <svg width="320" height="74" viewBox="0 0 320 74" aria-label="Tia số từ 67 đến dấu hỏi">
+            <line x1="20" y1="32" x2="300" y2="32" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="296,25 310,32 296,39" fill="var(--secondary)"/>
+            <circle cx="55" cy="32" r="16" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"/>
+            <text x="55" y="37" font-size="13" font-weight="800" fill="var(--on-surface)" text-anchor="middle">67</text>
+            <circle cx="125" cy="32" r="16" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"/>
+            <text x="125" y="37" font-size="13" font-weight="800" fill="var(--on-surface)" text-anchor="middle">68</text>
+            <circle cx="195" cy="32" r="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"/>
+            <text x="195" y="37" font-size="14" font-weight="900" fill="var(--on-surface)" text-anchor="middle">69</text>
+            <circle cx="265" cy="32" r="18" fill="var(--tertiary)"/>
+            <text x="265" y="38" font-size="16" font-weight="900" fill="var(--on-primary)" text-anchor="middle">?</text>
+            <text x="230" y="66" font-size="11" font-weight="700" fill="var(--primary)" text-anchor="middle">+ 1 đơn vị</text>
+          </svg>
+        </div>`;
+      }
+      if (q.visualType === `clock`) {
+        return `<div class="visual-aid-wrap">
+          <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Đồng hồ chỉ 4 giờ">
+            <circle cx="68" cy="68" r="58" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="6"/>
+            <text x="68" y="25" font-size="12" font-weight="800" fill="var(--on-surface)" text-anchor="middle">12</text>
+            <text x="112" y="72" font-size="12" font-weight="800" fill="var(--on-surface)" text-anchor="middle">3</text>
+            <text x="68" y="118" font-size="12" font-weight="800" fill="var(--on-surface)" text-anchor="middle">6</text>
+            <text x="24" y="72" font-size="12" font-weight="800" fill="var(--on-surface)" text-anchor="middle">9</text>
+            <line x1="68" y1="68" x2="68" y2="28" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="68" y1="68" x2="98" y2="85" stroke="var(--primary)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="68" cy="68" r="5" fill="var(--on-surface)"/>
+          </svg>
+        </div>`;
+      }
+      if (q.visualType === `zigzag`) {
+        return `<div class="visual-aid-wrap">
+          <svg width="340" height="106" viewBox="0 0 340 106" aria-label="Đường gấp khúc ABCDE">
+            <polyline points="26,78 90,26 160,72 246,24 314,76" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="78" r="5" fill="var(--secondary)"/>
+            <circle cx="90" cy="26" r="5" fill="var(--secondary)"/>
+            <circle cx="160" cy="72" r="5" fill="var(--secondary)"/>
+            <circle cx="246" cy="24" r="5" fill="var(--secondary)"/>
+            <circle cx="314" cy="76" r="5" fill="var(--secondary)"/>
+            <text x="22" y="96" font-size="12" font-weight="800" fill="var(--on-surface)">A</text>
+            <text x="86" y="16" font-size="12" font-weight="800" fill="var(--on-surface)">B</text>
+            <text x="156" y="92" font-size="12" font-weight="800" fill="var(--on-surface)">C</text>
+            <text x="242" y="16" font-size="12" font-weight="800" fill="var(--on-surface)">D</text>
+            <text x="310" y="96" font-size="12" font-weight="800" fill="var(--on-surface)">E</text>
+            <text x="52" y="44" font-size="11" font-weight="800" fill="var(--secondary)">2 dm</text>
+            <text x="128" y="42" font-size="11" font-weight="800" fill="var(--secondary)">= AB</text>
+            <text x="200" y="40" font-size="11" font-weight="800" fill="var(--primary)">CD = ?</text>
+            <text x="285" y="44" font-size="11" font-weight="800" fill="var(--secondary)">= AB</text>
+          </svg>
+        </div>`;
+      }
+      if (q.visualType === `queue`) {
+        let dots = ``;
+        for (let i = 1; i <= 11; i++) {
+          let fill = `var(--sky-container)`;
+          let stroke = `var(--tertiary)`;
+          let label = i;
+          if (i === 8) { fill = `var(--primary-container)`; stroke = `var(--primary)`; label = `XM`; }
+          if (i === 9) { fill = `var(--secondary)`; stroke = `var(--secondary)`; label = `NK`; }
+          const textFill = i === 9 ? `var(--on-primary)` : `var(--on-surface)`;
+          dots += `<circle cx="${18 + (i - 1) * 28}" cy="34" r="11" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+                   <text x="${18 + (i - 1) * 28}" y="38" font-size="9.5" font-weight="800" fill="${textFill}" text-anchor="middle">${label}</text>`;
+        }
+        return `<div class="visual-aid-wrap">
+          <svg width="320" height="66" viewBox="0 0 320 66" aria-label="Sơ đồ 11 bạn xếp hàng">
+            ${dots}
+            <text x="112" y="59" font-size="10.5" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">7 bạn phía trước</text>
+            <text x="284" y="59" font-size="10.5" font-weight="700" fill="var(--primary)" text-anchor="middle">? bạn sau</text>
+          </svg>
+        </div>`;
+      }
+      return ``;
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO PLAYFUL SOUND EFFECTS (NO EXTERNAL AUDIO FILES)
+    // =========================================================================
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = type === `correct`
+          ? [523.25, 659.25, 783.99]
+          : type === `celebrate`
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : type === `shape`
+              ? [659.25, 880]
+              : [330, 261.63];
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === `wrong` ? `triangle` : `sine`;
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.24);
+        });
+      } catch (e) {
+        // Ignore audio errors safely
+      }
+    }
+
+    // =========================================================================
+    // 5. THREE.JS INTERACTIVE 3D SCENE (MASCOT + COLORFUL 3D MATH BLOCKS)
+    // =========================================================================
+    let threeScene = null;
+    let threeCamera = null;
+    let threeRenderer = null;
+    let threeAnimId = null;
+    let mascotGroup = null;
+    let interactiveShapes = [];
+    let mascotBounceTime = 0;
+    let isDragging3D = false;
+    let prevPointerX = 0;
+    let sceneYaw = 0;
+
+    function initThreeStage() {
+      const container = document.getElementById(`three-stage-wrap`);
+      const fallback = document.getElementById(`three-fallback`);
+      if (!container || typeof THREE === `undefined`) {
+        if (fallback) fallback.classList.remove(`hidden`);
+        return;
+      }
+
+      try {
+        const w = Math.max(container.clientWidth, 300);
+        const h = Math.max(container.clientHeight, 260);
+
+        threeScene = new THREE.Scene();
+        threeScene.background = new THREE.Color(0xfef7ff);
+
+        threeCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        threeCamera.position.set(0, 2.2, 6.2);
+        threeCamera.lookAt(0, 0.5, 0);
+
+        threeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        threeRenderer.setSize(w, h);
+        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.appendChild(threeRenderer.domElement);
+
+        // Warm studio lights
+        const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+        threeScene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+        keyLight.position.set(4, 7, 5);
+        threeScene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0xf080c0, 0.5);
+        rimLight.position.set(-4, 3, -3);
+        threeScene.add(rimLight);
+
+        // Soft stage pedestal
+        const baseGeo = new THREE.CylinderGeometry(2.6, 2.8, 0.35, 48);
+        const baseMat = new THREE.MeshStandardMaterial({ color: 0xf8eef8, roughness: 0.5 });
+        const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+        baseMesh.position.y = -0.7;
+        threeScene.add(baseMesh);
+
+        // Cute 3D Kangaroo/Bunny Mascot in the center
+        mascotGroup = new THREE.Group();
+        const pinkMat = new THREE.MeshStandardMaterial({ color: 0xc2207f, roughness: 0.35 });
+        const creamMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+        const plumMat = new THREE.MeshStandardMaterial({ color: 0x2e1a28, roughness: 0.2 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.25, metalness: 0.2 });
+
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.68, 28, 24), pinkMat);
+        body.scale.set(1, 1.15, 0.92);
+        body.position.y = 0.2;
+        mascotGroup.add(body);
+
+        const belly = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 20), creamMat);
+        belly.position.set(0, 0.14, 0.42);
+        mascotGroup.add(belly);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.55, 28, 24), pinkMat);
+        head.position.set(0, 1.05, 0.05);
+        mascotGroup.add(head);
+
+        const earGeo = new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.13, 0.42, 8, 16) : new THREE.CylinderGeometry(0.12, 0.14, 0.58, 16);
+        const earL = new THREE.Mesh(earGeo, pinkMat);
+        earL.position.set(-0.26, 1.68, 0.02);
+        earL.rotation.z = 0.22;
+        mascotGroup.add(earL);
+
+        const earR = new THREE.Mesh(earGeo, pinkMat);
+        earR.position.set(0.26, 1.68, 0.02);
+        earR.rotation.z = -0.22;
+        mascotGroup.add(earR);
+
+        const eyeGeo = new THREE.SphereGeometry(0.07, 14, 14);
+        const eyeL = new THREE.Mesh(eyeGeo, plumMat);
+        eyeL.position.set(-0.2, 1.1, 0.5);
+        mascotGroup.add(eyeL);
+        const eyeR = new THREE.Mesh(eyeGeo, plumMat);
+        eyeR.position.set(0.2, 1.1, 0.5);
+        mascotGroup.add(eyeR);
+
+        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.08, 14, 14), goldMat);
+        nose.position.set(0, 0.96, 0.57);
+        mascotGroup.add(nose);
+
+        const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), goldMat);
+        crown.position.set(0, 1.78, 0.05);
+        mascotGroup.add(crown);
+
+        threeScene.add(mascotGroup);
+
+        // Colorful 3D Geometric Math Blocks around mascot
+        const blockSpecs = [
+          {
+            geo: new THREE.BoxGeometry(0.66, 0.66, 0.66),
+            color: 0x0096cc,
+            pos: [-1.75, 0.35, 0.55],
+            label: `Khối lập phương Xanh — có 6 mặt hình vuông bằng nhau!`
+          },
+          {
+            geo: new THREE.SphereGeometry(0.42, 24, 24),
+            color: 0x7c52aa,
+            pos: [1.75, 0.4, 0.55],
+            label: `Khối cầu Tím nho — tròn đều và lăn được mọi hướng!`
+          },
+          {
+            geo: new THREE.CylinderGeometry(0.36, 0.36, 0.72, 24),
+            color: 0xd96a00,
+            pos: [-1.35, 1.35, -0.5],
+            label: `Khối trụ Cam — có 2 mặt đáy là hình tròn!`
+          },
+          {
+            geo: new THREE.ConeGeometry(0.44, 0.8, 24),
+            color: 0xf080c0,
+            pos: [1.35, 1.38, -0.5],
+            label: `Hình nón Hồng phấn — có đỉnh nhọn và 1 mặt đáy tròn!`
+          },
+          {
+            geo: new THREE.OctahedronGeometry(0.42, 0),
+            color: 0xfacc15,
+            pos: [0, 2.2, -0.4],
+            label: `Viên kim cương Vàng — 8 mặt tam giác lấp lánh!`
+          }
+        ];
+
+        interactiveShapes = blockSpecs.map((spec, idx) => {
+          const mat = new THREE.MeshStandardMaterial({ color: spec.color, roughness: 0.3, metalness: 0.08 });
+          const mesh = new THREE.Mesh(spec.geo, mat);
+          mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+          mesh.userData = { baseY: spec.pos[1], phase: idx * 1.1, label: spec.label, popBoost: 0 };
+          threeScene.add(mesh);
+          return mesh;
+        });
+
+        // Pointer interaction: drag to rotate + click shapes
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        let downX = 0;
+
+        container.addEventListener(`pointerdown`, (ev) => {
+          isDragging3D = true;
+          prevPointerX = ev.clientX;
+          downX = ev.clientX;
+        });
+
+        window.addEventListener(`pointermove`, (ev) => {
+          if (!isDragging3D) return;
+          const dx = ev.clientX - prevPointerX;
+          prevPointerX = ev.clientX;
+          sceneYaw += dx * 0.01;
+        });
+
+        window.addEventListener(`pointerup`, (ev) => {
+          if (!isDragging3D) return;
+          isDragging3D = false;
+          if (Math.abs(ev.clientX - downX) < 6) {
+            const rect = container.getBoundingClientRect();
+            pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, threeCamera);
+            const hits = raycaster.intersectObjects(interactiveShapes, false);
+            if (hits.length > 0) {
+              const hitObj = hits[0].object;
+              hitObj.userData.popBoost = 1.0;
+              playTone(`shape`);
+              const readout = document.getElementById(`shape-3d-readout`);
+              if (readout) {
+                readout.innerHTML = `<i data-lucide="box" width="16" height="16"></i><span>${hitObj.userData.label}</span>`;
+                if (window.lucide) window.lucide.createIcons();
+              }
+            } else {
+              celebrateMascot3D();
+            }
+          }
+        });
+
+        const reducedMotion = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+        let clockT = 0;
+
+        function animate3D() {
+          threeAnimId = requestAnimationFrame(animate3D);
+          if (!reducedMotion) {
+            clockT += 0.025;
+            if (mascotGroup) {
+              if (mascotBounceTime > 0) {
+                mascotBounceTime = Math.max(0, mascotBounceTime - 0.03);
+                const jump = Math.abs(Math.sin(mascotBounceTime * Math.PI * 2)) * 0.65;
+                mascotGroup.position.y = jump;
+                mascotGroup.rotation.y = sceneYaw + mascotBounceTime * Math.PI * 2;
+              } else {
+                mascotGroup.position.y = Math.sin(clockT * 1.4) * 0.07;
+                mascotGroup.rotation.y = sceneYaw + Math.sin(clockT * 0.6) * 0.15;
+              }
+            }
+            interactiveShapes.forEach((mesh) => {
+              mesh.rotation.y += 0.012;
+              mesh.rotation.x += 0.005;
+              const boost = mesh.userData.popBoost || 0;
+              if (boost > 0) mesh.userData.popBoost = Math.max(0, boost - 0.04);
+              const scale = 1 + boost * 0.35;
+              mesh.scale.set(scale, scale, scale);
+              mesh.position.y = mesh.userData.baseY + Math.sin(clockT + mesh.userData.phase) * 0.12 + boost * 0.25;
+            });
+          } else if (mascotGroup) {
+            mascotGroup.rotation.y = sceneYaw;
+          }
+          threeRenderer.render(threeScene, threeCamera);
+        }
+
+        cancelAnimationFrame(threeAnimId);
+        animate3D();
+
+        window.addEventListener(`resize`, () => {
+          if (!threeRenderer || !threeCamera || !container) return;
+          const nw = Math.max(container.clientWidth, 260);
+          const nh = Math.max(container.clientHeight, 250);
+          threeCamera.aspect = nw / nh;
+          threeCamera.updateProjectionMatrix();
+          threeRenderer.setSize(nw, nh);
+        });
+      } catch (e) {
+        if (fallback) fallback.classList.remove(`hidden`);
+      }
+    }
+
+    function celebrateMascot3D() {
+      mascotBounceTime = 1.0;
+      playTone(`celebrate`);
+      const readout = document.getElementById(`shape-3d-readout`);
+      if (readout) {
+        readout.innerHTML = `<i data-lucide="sparkles" width="16" height="16"></i><span>Hoan hô Bảo An! Cố lên nhé!</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback if shim absent
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeLevelId: saved.activeLevelId || 1,
+              bestScores: saved.bestScores || {},
+              earnedBadges: Array.isArray(saved.earnedBadges) ? saved.earnedBadges : [],
+              attemptsCount: saved.attemptsCount || {},
+              sentReports: Array.isArray(saved.sentReports) ? saved.sentReports : [],
+              soundEnabled: typeof saved.soundEnabled === `boolean` ? saved.soundEnabled : true
+            };
+          }
+        }
+      } catch (e) {
+        // Use defaults
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERING FUNCTIONS
+    // =========================================================================
+    function getLevelById(id) {
+      return LEVELS.find((lvl) => lvl.id === id) || LEVELS[0];
+    }
+
+    function computeStats() {
+      let totalStars = 0;
+      let completedCount = 0;
+      LEVELS.forEach((lvl) => {
+        const best = appState.bestScores[String(lvl.id)] || 0;
+        if (best >= 5) totalStars += 3;
+        else if (best >= 3) totalStars += 2;
+        else if (best >= 1) totalStars += 1;
+        if (best >= 4) completedCount += 1;
+      });
+      return {
+        totalStars: totalStars,
+        badgeCount: appState.earnedBadges.length,
+        completedCount: completedCount
+      };
+    }
+
+    function renderSummaryPills() {
+      const stats = computeStats();
+      const starsEl = document.getElementById(`total-stars-val`);
+      const badgesEl = document.getElementById(`total-badges-val`);
+      const levelsEl = document.getElementById(`total-levels-val`);
+      const soundLabel = document.getElementById(`sound-label`);
+      const heroStartText = document.getElementById(`btn-hero-start-text`);
+
+      if (starsEl) starsEl.textContent = `${stats.totalStars} / 15`;
+      if (badgesEl) badgesEl.textContent = `${stats.badgeCount} / 5`;
+      if (levelsEl) levelsEl.textContent = `${stats.completedCount} / 5`;
+      if (soundLabel) soundLabel.textContent = appState.soundEnabled ? `Âm thanh: Bật` : `Âm thanh: Tắt`;
+
+      const nextLvl = LEVELS.find((l) => (appState.bestScores[String(l.id)] || 0) < 4) || LEVELS[0];
+      if (heroStartText) heroStartText.textContent = `Luyện Cấp độ ${nextLvl.id}: ${nextLvl.name}`;
+    }
+
+    function renderLevelList() {
+      const container = document.getElementById(`level-list-container`);
+      if (!container) return;
+
+      container.innerHTML = LEVELS.map((lvl) => {
+        const isActive = session.levelId === lvl.id;
+        const best = appState.bestScores[String(lvl.id)];
+        const hasBadge = appState.earnedBadges.includes(lvl.id);
+        const attempts = appState.attemptsCount[String(lvl.id)] || 0;
+        const scoreBadge = typeof best === `number`
+          ? `<span class="stat-pill ${best >= 4 ? `good` : `gold`}">${best}/6 điểm</span>`
+          : `<span class="stat-pill">Chưa làm</span>`;
+        const badgeTag = hasBadge
+          ? `<span class="stat-pill pink"><i data-lucide="award" width="14" height="14"></i>${lvl.badgeName}</span>`
+          : ``;
+        const retryNote = attempts > 0
+          ? `<span class="muted-copy" style="font-size: 0.78rem;">Đã làm ${attempts} lượt</span>`
+          : ``;
+
+        return `<button type="button" class="level-card ${isActive ? `is-active` : ``}" onclick="selectLevel(${lvl.id})">
+          <div class="mascot-avatar">${getAnimalSvg(lvl.animalId, 52)}</div>
+          <div class="level-meta">
+            <div class="level-top-line">
+              <span class="kicker">${lvl.difficulty}</span>
+              ${scoreBadge}
+            </div>
+            <span class="level-title">${lvl.name}</span>
+            <span class="level-sub">${lvl.description}</span>
+            <div class="level-status-row">
+              ${badgeTag}
+              ${retryNote}
+            </div>
+          </div>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderBadgeShelf() {
+      const container = document.getElementById(`badge-shelf-container`);
+      if (!container) return;
+      container.innerHTML = LEVELS.map((lvl) => {
+        const unlocked = appState.earnedBadges.includes(lvl.id);
+        return `<div class="badge-slot ${unlocked ? `unlocked` : ``}">
+          ${getAnimalSvg(lvl.animalId, 42)}
+          <span class="badge-name">${lvl.badgeName}</span>
+          <span class="muted-copy" style="font-size: 0.72rem;">${unlocked ? `Đã nhận!` : `Đạt ≥ 4/6`}</span>
+        </div>`;
+      }).join(``);
+    }
+
+    function renderMasteryChart() {
+      const container = document.getElementById(`mastery-chart-container`);
+      if (!container) return;
+      const colorClasses = [`pink`, `sky`, `grape`, `tangerine`, `pink`];
+      container.innerHTML = LEVELS.map((lvl, idx) => {
+        const best = appState.bestScores[String(lvl.id)] || 0;
+        const pct = Math.round((best / 6) * 100);
+        const cls = colorClasses[idx % colorClasses.length];
+        return `<div class="lollipop-row">
+          <span class="lollipop-label">Cấp ${lvl.id}</span>
+          <div class="lollipop-track" role="progressbar" aria-valuenow="${best}" aria-valuemin="0" aria-valuemax="6">
+            <div class="lollipop-fill ${cls}" style="width: ${pct}%;"></div>
+          </div>
+          <span class="tabular-num" style="font-size: 0.85rem; text-align: right;">${best}/6</span>
+        </div>`;
+      }).join(``);
+    }
+
+    function renderArena() {
+      const arena = document.getElementById(`arena-container`);
+      if (!arena) return;
+      const lvl = getLevelById(session.levelId);
+
+      if (session.viewMode === `results`) {
+        renderResultsView(arena, lvl);
+      } else {
+        renderQuizView(arena, lvl);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderQuizView(arena, lvl) {
+      const q = lvl.questions[session.qIndex];
+      const answered = session.answers[session.qIndex];
+      const correctSoFar = session.answers.filter((a) => a && a.isCorrect).length;
+      const pct = Math.round(((session.qIndex + (answered ? 1 : 0)) / lvl.questions.length) * 100);
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let extraClass = ``;
+        if (answered) {
+          if (idx === q.correctIndex) extraClass = `is-correct`;
+          else if (idx === answered.selectedIndex) extraClass = `is-wrong`;
+        }
+        return `<button type="button" class="option-btn ${extraClass}" ${answered ? `disabled` : ``} onclick="submitAnswer(${idx})">
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join(``);
+
+      const feedbackHtml = answered ? `
+        <div class="feedback-panel ${answered.isCorrect ? `is-correct` : `is-wrong`}">
+          <p class="feedback-title">
+            <i data-lucide="${answered.isCorrect ? `party-popper` : `lightbulb`}" width="22" height="22"></i>
+            ${answered.isCorrect
+              ? `Hoan hô Ngô Bảo An! Chính xác rồi!`
+              : `Chưa chính xác mất rồi — cùng hiểu bản chất nhé!`}
+          </p>
+          <div class="explanation-card">
+            <strong>Giải thích chi tiết giúp bé hiểu bản chất:</strong><br>
+            ${q.explanation}
+          </div>
+          <div style="display: flex; justify-content: flex-end; margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-primary" onclick="nextQuestion()">
+              ${session.qIndex < lvl.questions.length - 1 ? `Câu tiếp theo` : `Xem kết quả &amp; Huy hiệu`}
+              <i data-lucide="arrow-right" width="18" height="18"></i>
+            </button>
+          </div>
+        </div>
+      ` : ``;
+
+      const hintHtml = !answered && session.showHint ? `
+        <div class="stat-pill gold" style="width: 100%; justify-content: flex-start; border-radius: var(--rounded); padding: var(--space-sm) var(--space-md);">
+          <i data-lucide="sparkles" width="16" height="16"></i>
+          <span><strong>${lvl.animalName} gợi ý:</strong> ${q.hint}</span>
+        </div>
+      ` : ``;
+
+      arena.innerHTML = `
+        <div class="arena-header">
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <div class="mascot-avatar">${getAnimalSvg(lvl.animalId, 52)}</div>
+            <div>
+              <p class="kicker">${lvl.difficulty} • ${lvl.sourceTag}</p>
+              <h2>${lvl.name}</h2>
+            </div>
+          </div>
+          <div class="pill-row">
+            <span class="stat-pill pink">Câu <span class="tabular-num">${session.qIndex + 1} / ${lvl.questions.length}</span></span>
+            <span class="stat-pill good">Đúng: <span class="tabular-num">${correctSoFar}</span></span>
+            <button type="button" class="btn btn-soft" style="min-height: 38px; padding: 0.4rem 0.95rem; font-size: 0.85rem;" onclick="retryCurrentLevel()">
+              <i data-lucide="rotate-ccw" width="15" height="15"></i>
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-pill-track" aria-label="Tiến độ bài thi">
+          <div class="progress-pill-fill" style="width: ${pct}%;"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="mascot-coach-bar">
+            <span class="tag-outline">${q.source}</span>
+            ${!answered ? `<button type="button" class="btn btn-quiet" style="margin-left: auto; min-height: 36px; padding: 0.25rem 0.8rem; font-size: 0.85rem;" onclick="toggleHint()">
+              <i data-lucide="help-circle" width="16" height="16"></i>
+              ${session.showHint ? `Ẩn gợi ý` : `Xin gợi ý`}
+            </button>` : ``}
+          </div>
+
+          ${hintHtml}
+          <p class="question-text">${q.prompt}</p>
+          ${getVisualAidHtml(q)}
+          <div class="options-grid">${optionsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function buildEmailReportText(lvl, score, total, badgeEarned) {
+      const letters = [`A`, `B`, `C`, `D`];
+      const nowStr = new Date().toLocaleString(`vi-VN`);
+      const detailLines = lvl.questions.map((q, idx) => {
+        const ans = session.answers[idx];
+        const chosenTxt = ans ? `${letters[ans.selectedIndex]}. ${q.options[ans.selectedIndex]}` : `Chưa chọn`;
+        const rightTxt = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+        const mark = ans && ans.isCorrect ? `ĐÚNG` : `CHƯA ĐÚNG`;
+        const cleanPrompt = q.prompt.replace(/<[^>]+>/g, ``);
+        return `Câu ${idx + 1} [${mark}]: ${cleanPrompt}\n  - Bé chọn: ${chosenTxt}\n  - Đáp án đúng: ${rightTxt}\n  - Giải thích: ${q.explanation}`;
+      }).join(`\n\n`);
+
+      return `BÁO CÁO KẾT QUẢ HỌC TOÁN — NGÔ BẢO AN (2020)
+Người nhận: ${PARENT_EMAIL}
+Thời gian hoàn thành: ${nowStr}
+Bài luyện tập: ${lvl.name} (${lvl.difficulty})
+Nguồn: ${lvl.sourceTag}
+Điểm số tự động chấm: ${score}/${total} câu đúng (${Math.round((score / total) * 100)}%)
+Thời gian làm bài: ${session.elapsedSec} giây
+Huy hiệu khen thưởng: ${badgeEarned ? `ĐÃ ĐẠT HUY HIỆU "${lvl.badgeName}"` : `Chưa mở khóa (cần từ 4/6 câu đúng)`}
+
+CHI TIẾT TỪNG CÂU:
+${detailLines}`;
+    }
+
+    function renderResultsView(arena, lvl) {
+      const total = lvl.questions.length;
+      const score = session.answers.filter((a) => a && a.isCorrect).length;
+      const pct = Math.round((score / total) * 100);
+      const badgeEarned = score >= 4;
+      const stars = score >= 5 ? 3 : score >= 3 ? 2 : score >= 1 ? 1 : 0;
+      const nextLvl = LEVELS.find((l) => l.id === lvl.id + 1);
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const starsVisual = [1, 2, 3].map((n) => `
+        <i data-lucide="star" width="26" height="26" style="color: ${n <= stars ? `var(--gold-ink)` : `var(--outline-variant)`}; fill: ${n <= stars ? `var(--gold-fill)` : `none`};"></i>
+      `).join(``);
+
+      const reportText = buildEmailReportText(lvl, score, total, badgeEarned);
+
+      const emailSectionHtml = session.emailPanelOpen ? `
+        <div class="email-panel" id="email-report-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <p class="kicker">Báo cáo học tập phụ huynh</p>
+              <h3>Gửi kết quả về Email ${PARENT_EMAIL}</h3>
+            </div>
+            ${session.emailSentThisRun ? `<span class="inline-status"><i data-lucide="check-circle-2" width="16" height="16"></i>Đã xác nhận lưu &amp; gửi phiếu kết quả!</span>` : ``}
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="input-recipient-email">Email người nhận kết quả</label>
+            <input type="email" id="input-recipient-email" class="pill-input" value="${PARENT_EMAIL}">
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="textarea-report-body">Nội dung phiếu kết quả chi tiết</label>
+            <textarea id="textarea-report-body" class="report-textarea">${reportText}</textarea>
+          </div>
+
+          <div class="pill-row">
+            <button type="button" class="btn btn-primary" onclick="confirmSendReport()">
+              <i data-lucide="send" width="17" height="17"></i>
+              Xác nhận gửi &amp; Lưu nhật ký
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="copyReportToClipboard()">
+              <i data-lucide="copy" width="17" height="17"></i>
+              Sao chép nội dung Email
+            </button>
+            <button type="button" class="btn btn-sky" onclick="downloadReportTxt()">
+              <i data-lucide="download" width="17" height="17"></i>
+              Tải phiếu (.txt)
+            </button>
+          </div>
+
+          <div id="email-action-feedback" class="muted-copy" style="font-weight: 700;"></div>
+        </div>
+      ` : ``;
+
+      const sentLogHtml = appState.sentReports.length > 0 ? `
+        <div class="card card-sky" style="box-shadow: var(--shadow-sky);">
+          <p class="kicker">Nhật ký báo cáo đã gửi</p>
+          <h3 style="margin-bottom: var(--space-sm);">Lịch sử gửi tới ${PARENT_EMAIL}</h3>
+          <div class="sent-log-list">
+            ${appState.sentReports.slice(0, 5).map((r) => `
+              <div class="sent-log-item">
+                <span><strong>${r.levelName}</strong> — ${r.score}/${r.total} câu (${r.badge})</span>
+                <span class="muted-copy">${r.email} • ${r.timestamp}</span>
+              </div>
+            `).join(``)}
+          </div>
+        </div>
+      ` : ``;
+
+      const reviewHtml = lvl.questions.map((q, idx) => {
+        const ans = session.answers[idx];
+        const isOk = ans && ans.isCorrect;
+        const chosenText = ans ? `${letters[ans.selectedIndex]}. ${q.options[ans.selectedIndex]}` : `Chưa chọn`;
+        const correctText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+        return `<div class="review-item">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <strong>Câu ${idx + 1}: ${q.source}</strong>
+            <span class="stat-pill ${isOk ? `good` : `gold`}">${isOk ? `Bé làm đúng` : `Cần xem lại`}</span>
+          </div>
+          <p style="margin: 0; font-weight: 700;">${q.prompt}</p>
+          <p class="muted-copy" style="font-size: 0.9rem;">
+            Bé chọn: <strong>${chosenText}</strong> • Đáp án đúng: <strong style="color: var(--positive);">${correctText}</strong>
+          </p>
+          <div class="explanation-card" style="font-size: 0.92rem;">
+            <strong>Giải thích bản chất:</strong> ${q.explanation}
+          </div>
+        </div>`;
+      }).join(``);
+
+      arena.innerHTML = `
+        <div class="results-hero">
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <p class="kicker">Chấm điểm tự động • ${lvl.name}</p>
+            <h2 class="display" style="font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);">
+              Bảo An đạt <em class="tabular-num">${score}/${total}</em> câu đúng (${pct}%)
+            </h2>
+            <div class="pill-row">${starsVisual}
+              <span class="muted-copy" style="font-weight: 700;">Thời gian: ${session.elapsedSec} giây</span>
+            </div>
+          </div>
+
+          <div class="badge-award-card">
+            ${getAnimalSvg(lvl.animalId, 60)}
+            <div>
+              <p class="kicker">${badgeEarned ? `Mở khóa huy hiệu!` : `Thử lại để nhận huy hiệu!`}</p>
+              <h3>${lvl.badgeName}</h3>
+              <p class="muted-copy" style="font-size: 0.85rem;">
+                ${badgeEarned ? `Tuyệt vời! Bé đã chinh phục cấp độ này.` : `Đạt từ 4/6 câu đúng để mở khóa huy hiệu nhé!`}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="btn btn-primary" onclick="openEmailReportPanel()">
+            <i data-lucide="mail" width="18" height="18"></i>
+            Gửi kết quả (${PARENT_EMAIL})
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="retryCurrentLevel()">
+            <i data-lucide="rotate-ccw" width="18" height="18"></i>
+            Làm lại bài này
+          </button>
+          ${nextLvl ? `<button type="button" class="btn btn-sky" onclick="selectLevel(${nextLvl.id})">
+            <span>Cấp độ ${nextLvl.id}: ${nextLvl.name}</span>
+            <i data-lucide="arrow-right" width="18" height="18"></i>
+          </button>` : ``}
+        </div>
+
+        ${emailSectionHtml}
+        ${sentLogHtml}
+
+        <div>
+          <p class="kicker">Ôn tập cùng phụ huynh</p>
+          <h3 style="margin-bottom: var(--space-md);">Giải thích chi tiết từng câu hỏi</h3>
+          <div class="review-list">${reviewHtml}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE EVENT HANDLERS (ALL HOISTED FUNCTION DECLARATIONS)
+    // =========================================================================
+    function renderAll() {
+      renderSummaryPills();
+      renderLevelList();
+      renderBadgeShelf();
+      renderMasteryChart();
+      renderArena();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectLevel(levelId) {
+      session = {
+        levelId: levelId,
+        qIndex: 0,
+        answers: [],
+        showHint: false,
+        viewMode: `quiz`,
+        startTime: Date.now(),
+        elapsedSec: 0,
+        emailPanelOpen: false,
+        emailSentThisRun: false
+      };
+      appState.activeLevelId = levelId;
+      saveAppState();
+      renderAll();
+    }
+
+    function startRecommendedLevel() {
+      const nextLvl = LEVELS.find((l) => (appState.bestScores[String(l.id)] || 0) < 4) || LEVELS[0];
+      selectLevel(nextLvl.id);
+      const arena = document.getElementById(`arena-container`);
+      if (arena) arena.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function retryCurrentLevel() {
+      selectLevel(session.levelId);
+    }
+
+    function toggleHint() {
+      session.showHint = !session.showHint;
+      renderArena();
+    }
+
+    function submitAnswer(selectedIndex) {
+      if (session.answers[session.qIndex]) return;
+      const lvl = getLevelById(session.levelId);
+      const q = lvl.questions[session.qIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      session.answers[session.qIndex] = { selectedIndex: selectedIndex, isCorrect: isCorrect };
+      if (isCorrect) {
+        playTone(`correct`);
+        mascotBounceTime = 0.85;
+      } else {
+        playTone(`wrong`);
+      }
+      renderArena();
+    }
+
+    function nextQuestion() {
+      const lvl = getLevelById(session.levelId);
+      if (session.qIndex < lvl.questions.length - 1) {
+        session.qIndex += 1;
+        session.showHint = false;
+        renderArena();
+      } else {
+        finishLevel();
+      }
+    }
+
+    function finishLevel() {
+      const lvl = getLevelById(session.levelId);
+      const score = session.answers.filter((a) => a && a.isCorrect).length;
+      session.elapsedSec = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
+      session.viewMode = `results`;
+
+      const key = String(lvl.id);
+      const prevBest = appState.bestScores[key] || 0;
+      if (score > prevBest) appState.bestScores[key] = score;
+      appState.attemptsCount[key] = (appState.attemptsCount[key] || 0) + 1;
+
+      if (score >= 4 && !appState.earnedBadges.includes(lvl.id)) {
+        appState.earnedBadges.push(lvl.id);
+      }
+
+      if (score >= 4) celebrateMascot3D();
+      saveAppState();
+      renderAll();
+    }
+
+    function openEmailReportPanel() {
+      session.emailPanelOpen = true;
+      renderArena();
+      const panel = document.getElementById(`email-report-panel`);
+      if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function confirmSendReport() {
+      const lvl = getLevelById(session.levelId);
+      const score = session.answers.filter((a) => a && a.isCorrect).length;
+      const emailInput = document.getElementById(`input-recipient-email`);
+      const targetEmail = emailInput && emailInput.value.trim() ? emailInput.value.trim() : PARENT_EMAIL;
+
+      const entry = {
+        id: Date.now(),
+        levelName: lvl.name,
+        score: score,
+        total: lvl.questions.length,
+        badge: score >= 4 ? lvl.badgeName : `Chưa mở khóa`,
+        email: targetEmail,
+        timestamp: new Date().toLocaleString(`vi-VN`)
+      };
+      appState.sentReports.unshift(entry);
+      if (appState.sentReports.length > 20) appState.sentReports = appState.sentReports.slice(0, 20);
+      session.emailSentThisRun = true;
+      playTone(`celebrate`);
+      saveAppState();
+      renderArena();
+    }
+
+    function copyReportToClipboard() {
+      const area = document.getElementById(`textarea-report-body`);
+      const fb = document.getElementById(`email-action-feedback`);
+      if (!area) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(area.value).then(() => {
+          if (fb) fb.textContent = `Đã sao chép nội dung báo cáo! Phụ huynh có thể dán vào Email gửi tới ${PARENT_EMAIL}.`;
+        }).catch(() => {
+          area.select();
+          if (fb) fb.textContent = `Đã chọn sẵn nội dung — nhấn Ctrl+C để sao chép gửi tới ${PARENT_EMAIL}.`;
+        });
+      } else {
+        area.select();
+        if (fb) fb.textContent = `Đã chọn sẵn nội dung — nhấn Ctrl+C để sao chép gửi tới ${PARENT_EMAIL}.`;
+      }
+    }
+
+    function downloadReportTxt() {
+      const area = document.getElementById(`textarea-report-body`);
+      const fb = document.getElementById(`email-action-feedback`);
+      const lvl = getLevelById(session.levelId);
+      if (!area) return;
+      const content = area.value;
+      const filename = `ket_qua_toan_bao_an_cap_${lvl.id}.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        if (fb) fb.textContent = `Đang tải xuống phiếu kết quả (${filename})!`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+        if (fb) fb.textContent = `Đã tải xuống phiếu kết quả (${filename})!`;
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveAppState();
+      renderSummaryPills();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16"></i><span>Nhấn lần nữa để xóa</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i><span>Xóa tiến độ</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState = {
+        activeLevelId: 1,
+        bestScores: {},
+        earnedBadges: [],
+        attemptsCount: {},
+        sentReports: [],
+        soundEnabled: appState.soundEnabled
+      };
+      session = {
+        levelId: 1,
+        qIndex: 0,
+        answers: [],
+        showHint: false,
+        viewMode: `quiz`,
+        startTime: Date.now(),
+        elapsedSec: 0,
+        emailPanelOpen: false,
+        emailSentThisRun: false
+      };
+      saveAppState();
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i><span>Xóa tiến độ</span>`;
+      renderAll();
+    }
+
+    // =========================================================================
+    // 9. APP INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+      session.levelId = appState.activeLevelId || 1;
+      initThreeStage();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>
